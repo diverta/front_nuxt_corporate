@@ -23,6 +23,8 @@ export const useAuth = () => {
   const logout = async () => {
     await $fetch(`${config.public.kurocoApiDomain}/rcms-api/1/logout`, {
       method: 'POST',
+      // bodyがなくContent-Typeが付かないため、KurocoのCSRF保護を通すにはこのヘッダーが必要
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
       server: false,
       credentials: 'include'
     }).catch(() => {

@@ -332,6 +332,8 @@ const handleFileChange = async (e) => {
       {
         credentials: "include",
         method: "POST",
+        // multipart/form-data のため、KurocoのCSRF保護を通すにはこのヘッダーが必要
+        headers: { "X-Requested-With": "XMLHttpRequest" },
         body: fm,
         server: false,
       }
